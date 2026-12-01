@@ -1,17 +1,19 @@
 ///|
+#derive(Eq)
 enum Color {
   Red
   Black
-} derive(Eq)
+}
 
 ///|
+#derive(Eq)
 struct Node[K, V] {
   mut key : K
   mut value : V
   mut color : Color
   mut left : Node[K, V]?
   mut right : Node[K, V]?
-} derive(Eq)
+}
 
 ///|
 fn[K, V] Node::new(key : K, value : V) -> Node[K, V] {

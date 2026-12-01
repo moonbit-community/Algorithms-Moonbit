@@ -10,6 +10,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct LazySegmentTree[T, L] {
   size : Int32
   tree : Array[T]
@@ -18,16 +19,17 @@ pub struct LazySegmentTree[T, L] {
   apply : (T, L, Int32) -> T
   compose : (L, L) -> L
   identity : L
-} derive(@debug.Debug)
+}
 pub fn[T : Default, L] LazySegmentTree::from_array(Array[T], (T, T) -> T, (T, L, Int32) -> T, (L, L) -> L, L) -> Self[T, L]
 pub fn[T, L] LazySegmentTree::range_query(Self[T, L], Int32, Int32) -> Result[T?, LazySegmentTreeError]
 pub fn[T, L] LazySegmentTree::range_update(Self[T, L], Int32, Int32, L) -> Result[Unit, LazySegmentTreeError]
 pub fn[T : @debug.Debug, L : @debug.Debug] LazySegmentTree::to_repr(Self[T, L]) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum LazySegmentTreeError {
   IndexOutOfBounds
   InvalidRange
-} derive(Eq, @debug.Debug)
+}
 pub fn LazySegmentTreeError::equal(Self, Self) -> Bool
 pub fn LazySegmentTreeError::not_equal(Self, Self) -> Bool
 pub fn LazySegmentTreeError::output(Self, &Logger) -> Unit

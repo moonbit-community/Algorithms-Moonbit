@@ -218,7 +218,7 @@ pub fn LinearBasis::kth_largest(self : LinearBasis, k : Int32) -> Int64 {
     abort("k must be positive")
   }
   let total = 1L << shift
-  let k64 = Int64::from_int(k)
+  let k64 = k.to_int64()
   if k64 > total {
     abort("k exceeds number of representable values")
   }

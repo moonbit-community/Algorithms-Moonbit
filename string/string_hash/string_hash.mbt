@@ -46,14 +46,16 @@ pub fn StringHash::new(
 }
 
 ///|
+#derive(Debug)
 priv suberror Uninitialized {
   Uninitialized(String)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv suberror IndexOutOfBounds {
   IndexOutOfBounds(String)
-} derive(Debug)
+}
 
 ///|
 /// Get string hash value

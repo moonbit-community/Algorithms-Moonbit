@@ -1,15 +1,17 @@
 ///|
+#derive(Debug)
 struct Node[T] {
   value : T
   left : Node[T]?
   right : Node[T]?
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, Eq)
 pub enum PersistentSegmentTreeError {
   IndexOutOfBounds
   InvalidRange
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for PersistentSegmentTreeError with fn output(self, logger) {
@@ -20,11 +22,12 @@ pub impl Show for PersistentSegmentTreeError with fn output(self, logger) {
 }
 
 ///|
+#derive(Debug)
 pub struct PersistentSegmentTree[T] {
   size : Int32
   root : Node[T]?
   merge : (T, T) -> T
-} derive(Debug)
+}
 
 ///|
 pub impl[T] Show for PersistentSegmentTree[T] with fn output(_self, logger) {

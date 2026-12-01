@@ -295,10 +295,11 @@ pub fn quick_pow(base : Int32, exp : Int32) -> Int64 {
 }
 
 ///|
+#derive(Debug)
 pub(all) struct Point {
   x : Int32
   y : Int32
-} derive(Debug)
+}
 
 ///|
 /// Calculate max manhattan distance
