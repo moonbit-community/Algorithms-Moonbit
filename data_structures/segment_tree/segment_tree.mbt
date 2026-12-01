@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq)
 pub enum SegmentTreeError {
   IndexOutOfBounds
   InvalidRange
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for SegmentTreeError with fn output(self, logger) {
@@ -13,11 +14,12 @@ pub impl Show for SegmentTreeError with fn output(self, logger) {
 }
 
 ///|
+#derive(Debug)
 pub struct SegmentTree[T] {
   size : Int32
   nodes : Array[T]
   merge : (T, T) -> T
-} derive(Debug)
+}
 
 ///|
 ///Creates a new `SegmentTree` from the provided slice of elements.

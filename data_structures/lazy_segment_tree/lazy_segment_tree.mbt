@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq)
 pub enum LazySegmentTreeError {
   IndexOutOfBounds
   InvalidRange
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for LazySegmentTreeError with fn output(self, logger) {
@@ -13,6 +14,7 @@ pub impl Show for LazySegmentTreeError with fn output(self, logger) {
 }
 
 ///|
+#derive(Debug)
 pub struct LazySegmentTree[T, L] {
   size : Int32
   tree : Array[T]
@@ -21,7 +23,7 @@ pub struct LazySegmentTree[T, L] {
   apply : (T, L, Int32) -> T
   compose : (L, L) -> L
   identity : L
-} derive(Debug)
+}
 
 ///|
 fn[T, L] LazySegmentTree::build(

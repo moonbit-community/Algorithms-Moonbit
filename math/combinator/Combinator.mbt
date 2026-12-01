@@ -42,8 +42,8 @@ pub fn Comb::new(size : Int32, mod : Int64) -> Comb {
   let fact : Array[Int64] = Array::make(size, 1L)
   let inv_fact : Array[Int64] = Array::make(size, 1L)
   for i in 1..<size {
-    fact[i] = fact[i - 1] * Int64::from_int(i) % mod
-    inv_fact[i] = inv_fact[i - 1] * qpow(Int64::from_int(i), mod - 2, mod) % mod
+    fact[i] = fact[i - 1] * i.to_int64() % mod
+    inv_fact[i] = inv_fact[i - 1] * qpow(i.to_int64(), mod - 2, mod) % mod
   }
   { fact, inv_fact, mod, }
 }
@@ -107,7 +107,7 @@ pub fn Comb::a(self : Comb, x : Int32, y : Int32) -> Int64 {
   }
   let mut ans : Int64 = 1L
   for i = x; i > x - y; i = i - 1 {
-    ans = ans * Int64::from_int(i) % self.mod
+    ans = ans * i.to_int64() % self.mod
   }
   ans
 }

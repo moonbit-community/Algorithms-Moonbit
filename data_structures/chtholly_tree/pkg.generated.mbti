@@ -10,10 +10,11 @@ import {
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct ChthollyTree {
   size : Int32
   mut intervals : Array[Interval]
-} derive(@debug.Debug)
+}
 pub fn ChthollyTree::add(Self, Int32, Int32, Int32) -> Result[Unit, ChthollyTreeError]
 pub fn ChthollyTree::assign(Self, Int32, Int32, Int32) -> Result[Unit, ChthollyTreeError]
 pub fn ChthollyTree::default() -> Self
@@ -27,15 +28,17 @@ pub fn ChthollyTree::to_repr(Self) -> @debug.Repr
 pub fn ChthollyTree::value_at(Self, Int32) -> Result[Int32, ChthollyTreeError]
 pub impl Default for ChthollyTree
 
+#derive(Eq, @debug.Debug)
 pub enum ChthollyTreeError {
   IndexOutOfBounds
   InvalidRange
-} derive(Eq, @debug.Debug)
+}
 pub fn ChthollyTreeError::equal(Self, Self) -> Bool
 pub fn ChthollyTreeError::not_equal(Self, Self) -> Bool
 pub fn ChthollyTreeError::to_repr(Self) -> @debug.Repr
 
-type Interval derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Interval
 pub fn Interval::equal(Self, Self) -> Bool
 pub fn Interval::not_equal(Self, Self) -> Bool
 pub fn Interval::to_repr(Self) -> @debug.Repr

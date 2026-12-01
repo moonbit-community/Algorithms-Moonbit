@@ -39,10 +39,11 @@ pub fn[T : Compare] upper_bound(Array[T], T) -> Int32
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) struct Point {
   x : Int32
   y : Int32
-} derive(@debug.Debug)
+}
 pub fn Point::to_repr(Self) -> @debug.Repr
 
 // Type aliases

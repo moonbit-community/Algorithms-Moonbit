@@ -1,14 +1,16 @@
 ///|
+#derive(Debug)
 enum Prefix1d[T] {
   Nil
   Pre(Array[T], Int32)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 enum Prefix2d[T] {
   Nil
   Pre(Array[Array[T]], Int32, Int32)
-} derive(Debug)
+}
 
 // make prefix for 1 dimension
 

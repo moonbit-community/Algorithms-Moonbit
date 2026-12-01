@@ -1,15 +1,17 @@
 ///|
+#derive(Debug, Eq)
 pub enum ChthollyTreeError {
   IndexOutOfBounds
   InvalidRange
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 struct Interval {
   l : Int32
   mut r : Int32
   mut value : Int32
-} derive(Debug, Eq)
+}
 
 ///|
 fn Interval::new(l : Int32, r : Int32, value : Int32) -> Interval {
@@ -17,10 +19,11 @@ fn Interval::new(l : Int32, r : Int32, value : Int32) -> Interval {
 }
 
 ///|
+#derive(Debug)
 pub struct ChthollyTree {
   size : Int32
   mut intervals : Array[Interval]
-} derive(Debug)
+}
 
 ///|
 ///Creates a Chtholly tree with a single interval `[0, length - 1]`.
