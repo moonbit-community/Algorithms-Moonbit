@@ -78,7 +78,7 @@ pub fn SuffixAutomaton::extend_char(self : SuffixAutomaton, ch : Char) -> Unit {
 pub fn SuffixAutomaton::build(self : SuffixAutomaton, s : String) -> Unit {
   self.clear()
   for i = 0; i < s.length(); i = i + 1 {
-    self.extend_char(s.code_unit_at(i).to_char().unwrap())
+    self.extend_char(s[i].to_char().unwrap())
   }
 }
 
@@ -90,7 +90,7 @@ pub fn SuffixAutomaton::contains(
 ) -> Bool {
   let mut state = 0
   for i = 0; i < pattern.length(); i = i + 1 {
-    let c = pattern.code_unit_at(i).to_int()
+    let c = pattern[i].to_int()
     if self.nodes[state].next[c] == -1 {
       return false
     }
@@ -124,7 +124,7 @@ pub fn SuffixAutomaton::longest_common_substring_length(
   let mut length = 0
   let mut best = 0
   for i = 0; i < text.length(); i = i + 1 {
-    let c = text.code_unit_at(i).to_int()
+    let c = text[i].to_int()
     if self.nodes[state].next[c] != -1 {
       state = self.nodes[state].next[c]
       length = length + 1
